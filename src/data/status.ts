@@ -65,6 +65,27 @@ export const STATUS: readonly StatusItem[] = [
     link: `${TREE}/spec`,
   },
   {
+    id: 'compute-locality',
+    label: 'Rules for where your data is processed',
+    state: 'preview',
+    source: 'agent/README.md',
+    link: `${TREE}/agent`,
+  },
+  {
+    id: 'operator-proxy',
+    label: 'Command line tool and proxy for operators',
+    state: 'preview',
+    source: 'docs/operators/proxy.md',
+    link: `${BLOB}/docs/operators/proxy.md`,
+  },
+  {
+    id: 'terms-receipts',
+    label: 'Signed receipts for the terms a service accepts',
+    state: 'preview',
+    source: 'spec/protocols/terms-receipt.md',
+    link: `${BLOB}/spec/protocols/terms-receipt.md`,
+  },
+  {
     id: 'enforcement-contracts',
     label: 'Policy enforcement contracts',
     state: 'preview',
@@ -102,7 +123,7 @@ export const STATUS: readonly StatusItem[] = [
   {
     id: 'shielded-funding',
     label: 'Untraceable funding for one-time IDs',
-    state: 'in-development',
+    state: 'planned',
     source: 'identity/src/funding.ts',
   },
   {
@@ -147,12 +168,6 @@ export const STATUS: readonly StatusItem[] = [
     label: 'Ready-made privacy policies',
     state: 'planned',
     source: 'docs/concepts/manifesto.md',
-  },
-  {
-    id: 'compute-locality',
-    label: 'Rules for where your data is processed',
-    state: 'planned',
-    source: 'docs/decisions/008-positioning-nightframes-passport.md',
   },
 ];
 

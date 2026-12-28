@@ -13,7 +13,7 @@ const TREE = `${REPO_URL}/tree/main`;
 const BLOB = `${REPO_URL}/blob/main`;
 
 // Every line below is sourced from the freehold repo: README.md directory table,
-// each component README, docs/README.md, ADR-001, 003, 006 and 008. Checked 2026-10-17.
+// each component README, docs/README.md, docs/operators/proxy.md, ADR-001, 003, 006 and 008.
 const layers = [
   {
     dir: 'context-store',
@@ -26,14 +26,14 @@ const layers = [
     dir: 'agent',
     title: 'Personal agent',
     stack: 'Python',
-    body: 'The local AI agent and coordination service. Inference runs locally through llama.cpp or Ollama, and you choose the open model. The coordination API is not authenticated yet.',
+    body: 'The local AI agent and coordination service. It talks to a model server you choose, llama-server from llama.cpp by default or Ollama, and you choose the open model. The coordination API is not authenticated yet.',
     status: ['agent', 'bring-your-own-model', 'local-models'],
   },
   {
     dir: 'spec',
     title: 'Privacy rules language',
     stack: 'S-PAL · JSON Schema · Python',
-    body: 'A machine-readable way to say what can be shared, with whom, for how long and for what use. Its working name is S-PAL (Sovereign Privacy and Access Language), and it is a proposal, not an established standard. Includes the schema, a reference encoder and test vectors.',
+    body: 'A machine-readable way to say what can be shared, with whom, for how long and for what use. Its working name is S-PAL (Sovereign Privacy and Access Language), and it is a proposal, not an established standard. Includes the schema, a reference encoder and test vectors. Rules can limit whose machine may process your data. Each machine declares its own level, and nothing proves it yet.',
     status: ['spal-spec', 'compute-locality'],
   },
   {
@@ -49,6 +49,13 @@ const layers = [
     stack: 'Compact · TypeScript · Midnight',
     body: 'Proves facts, like being over 21, without revealing the data behind them. Outside Midnight mainnet the service falls back to placeholder proofs, which is what local development uses.',
     status: ['zk-proofs'],
+  },
+  {
+    dir: 'cmd/freehold',
+    title: 'Operator tools',
+    stack: 'Go · MCP',
+    body: 'The freehold command line tool, for people who run a service that agents call. Its proxy stands in front of an MCP server, refuses requests whose terms the operator cannot serve under, and signs a receipt for what the operator committed to. A receipt is a signed promise. It does not make the server keep it.',
+    status: ['operator-proxy', 'terms-receipts'],
   },
   {
     dir: 'identity',
@@ -87,13 +94,15 @@ const adrs = [
     'Positioning relative to Midnight Nightframes and Passport',
     '008-positioning-nightframes-passport.md',
   ],
+  ['009', 'An atproto account as a root identity', '009-atproto-root-identity.md'],
+  ['010', 'Cryptographic suites', '010-cryptographic-suites.md'],
 ];
 ---
 
 <Base
   title="Build"
   tone="clay-soft"
-  description="Freehold is open source (Apache-2.0). TypeScript and Python, local-first storage, a local AI agent, privacy rules enforced on Cardano and zero-knowledge proofs on Midnight. In developer preview."
+  description="Freehold is open source (Apache-2.0). TypeScript and Go, local-first storage, a local AI agent, privacy rules enforced on Cardano and zero-knowledge proofs on Midnight. In developer preview."
 >
   <PageHero kicker="For builders · Developer preview" title="Build with Freehold." tone="clay-soft">
     <p>
@@ -111,7 +120,7 @@ const adrs = [
 
   <Section tone="chalk" labelledby="layers-heading">
     <Kicker>Architecture</Kicker>
-    <h2 id="layers-heading">Four layers and an identity.</h2>
+    <h2 id="layers-heading">Four layers, an identity and operator tools.</h2>
     <LayerDiagram />
     <div class="layers">
       {layers.map((l) => (
@@ -138,10 +147,10 @@ const adrs = [
     <Kicker>Run it</Kicker>
     <h2 id="run-heading">Everything runs locally.</h2>
     <p>
-      The repo is a monorepo with TypeScript packages (<a href="https://pnpm.io/">pnpm</a>) and
-      Python packages (<a href="https://docs.astral.sh/uv/">uv</a>). The age-proof demo brings up
-      the agent, the proof service and a local Cardano devnet. Setup steps live in the repo README
-      and each component's README, so they always match the code.
+      The repo is a monorepo with TypeScript packages (<a href="https://pnpm.io/">pnpm</a>), Python
+      packages (<a href="https://docs.astral.sh/uv/">uv</a>) and a Go command line tool. The
+      age-proof demo brings up the agent, the proof service and a local Cardano devnet. Setup steps
+      live in the repo README and each component's README, so they always match the code.
     </p>
     <div class="ctas">
       <Button href={`${REPO_URL}#development`} variant="on-dark">
