@@ -26,7 +26,7 @@ const layers = [
     dir: 'agent',
     title: 'Personal agent',
     stack: 'Python',
-    body: 'The local AI agent and coordination service. It talks to a model server you choose, llama-server from llama.cpp by default or Ollama, and you choose the open model. The coordination API is not authenticated yet.',
+    body: 'The local AI agent and coordination service. It talks to a model server you run, llama-server from llama.cpp by default, and you choose the open model. The coordination API is not authenticated yet.',
     status: ['agent', 'bring-your-own-model', 'local-models'],
   },
   {
@@ -54,7 +54,7 @@ const layers = [
     dir: 'cmd/freehold',
     title: 'Operator tools',
     stack: 'Go · MCP',
-    body: 'The freehold command line tool, for people who run a service that agents call. Its proxy stands in front of an MCP server, refuses requests whose terms the operator cannot serve under, and signs a receipt for what the operator committed to. A receipt is a signed promise. It does not make the server keep it.',
+    body: 'The <code>freehold</code> command line tool, for people who run a service that agents call. Its proxy stands in front of an MCP server, refuses requests whose terms the operator cannot serve under, and signs a receipt for what the operator committed to. The receipt is evidence you keep: a signature from the operator on the terms they agreed to.',
     status: ['operator-proxy', 'terms-receipts'],
   },
   {
@@ -127,7 +127,7 @@ const adrs = [
         <article class="layer" data-layer={l.dir}>
           <p class="mono stack">{l.stack}</p>
           <h3>{l.title}</h3>
-          <p>{l.body}</p>
+          <p set:html={l.body} />
           <ul class="statuses">
             {l.status.map((id) => (
               <li>
@@ -230,6 +230,10 @@ const adrs = [
   .layer h3,
   .layer p {
     margin: 0;
+  }
+  .layer p :global(code) {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
   }
   .stack {
     opacity: 0.8;
