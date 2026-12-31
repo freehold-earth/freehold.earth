@@ -5,7 +5,15 @@ const TREE = 'https://github.com/freehold-earth/freehold/tree/main';
 test.describe('build page', () => {
   test('lists each layer with a status and a link to its code', async ({ page }) => {
     await page.goto('/build/');
-    for (const dir of ['context-store', 'agent', 'spec', 'contracts', 'zkp', 'identity']) {
+    for (const dir of [
+      'context-store',
+      'agent',
+      'spec',
+      'contracts',
+      'zkp',
+      'cmd/freehold',
+      'identity',
+    ]) {
       const layer = page.locator(`[data-layer="${dir}"]`);
       await expect(layer.locator('[data-state]').first()).toBeVisible();
       await expect(layer.locator(`a.code[href="${TREE}/${dir}"]`)).toHaveCount(1);
@@ -30,9 +38,9 @@ test.describe('build page', () => {
     await expect(page.locator('main')).toContainText('Midnight');
   });
 
-  test('lists all eight decision records', async ({ page }) => {
+  test('lists all ten decision records', async ({ page }) => {
     await page.goto('/build/');
-    await expect(page.locator('[data-adr]')).toHaveCount(8);
+    await expect(page.locator('[data-adr]')).toHaveCount(10);
   });
 
   test('has a labelled layer diagram', async ({ page }) => {

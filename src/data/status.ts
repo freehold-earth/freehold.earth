@@ -23,6 +23,8 @@ export const STATE_LABEL: Record<StatusState, string> = {
 const TREE = 'https://github.com/freehold-earth/freehold/tree/main';
 const BLOB = 'https://github.com/freehold-earth/freehold/blob/main';
 
+// Ordered as the Build page reads: storage, agent, rules, enforcement, proofs,
+// identity, operator tools, then the demo and ways to run it.
 export const STATUS: readonly StatusItem[] = [
   {
     id: 'context-store',
@@ -58,11 +60,30 @@ export const STATUS: readonly StatusItem[] = [
     source: 'docs/decisions/006-agent-runtime-targets-and-mobile-story.md',
   },
   {
+    id: 'phone-agent',
+    label: 'Agent on your phone',
+    state: 'planned',
+    source: 'docs/decisions/006-agent-runtime-targets-and-mobile-story.md',
+  },
+  {
     id: 'spal-spec',
     label: 'A language for your privacy rules',
     state: 'preview',
     source: 'spec/README.md',
     link: `${TREE}/spec`,
+  },
+  {
+    id: 'compute-locality',
+    label: 'Rules for where your data is processed',
+    state: 'preview',
+    source: 'agent/README.md',
+    link: `${TREE}/agent`,
+  },
+  {
+    id: 'policy-templates',
+    label: 'Ready-made privacy policies',
+    state: 'planned',
+    source: 'docs/concepts/manifesto.md',
   },
   {
     id: 'enforcement-contracts',
@@ -100,22 +121,36 @@ export const STATUS: readonly StatusItem[] = [
     link: `${TREE}/identity`,
   },
   {
-    id: 'shielded-funding',
-    label: 'Untraceable funding for one-time IDs',
-    state: 'in-development',
-    source: 'identity/src/funding.ts',
-  },
-  {
     id: 'link-proof',
     label: 'Prove it was you, anonymously',
     state: 'planned',
     source: 'docs/concepts/identity-privacy-model.md',
   },
   {
+    id: 'shielded-funding',
+    label: 'Untraceable funding for one-time IDs',
+    state: 'planned',
+    source: 'identity/src/funding.ts',
+  },
+  {
     id: 'identity-passport',
     label: 'Verified identity credentials',
     state: 'planned',
     source: 'docs/decisions/008-positioning-nightframes-passport.md',
+  },
+  {
+    id: 'operator-proxy',
+    label: 'Command line tool and proxy for operators',
+    state: 'preview',
+    source: 'docs/operators/proxy.md',
+    link: `${BLOB}/docs/operators/proxy.md`,
+  },
+  {
+    id: 'terms-receipts',
+    label: 'Signed receipts for the terms a service accepted',
+    state: 'preview',
+    source: 'spec/protocols/terms-receipt.md',
+    link: `${BLOB}/spec/protocols/terms-receipt.md`,
   },
   {
     id: 'age-proof-demo',
@@ -131,28 +166,10 @@ export const STATUS: readonly StatusItem[] = [
     source: 'docs/architecture/technical-appendix.md',
   },
   {
-    id: 'phone-agent',
-    label: 'Agent on your phone',
-    state: 'planned',
-    source: 'docs/decisions/006-agent-runtime-targets-and-mobile-story.md',
-  },
-  {
     id: 'community-node-kit',
     label: 'Community node kit',
     state: 'planned',
     source: 'docs/concepts/manifesto.md',
-  },
-  {
-    id: 'policy-templates',
-    label: 'Ready-made privacy policies',
-    state: 'planned',
-    source: 'docs/concepts/manifesto.md',
-  },
-  {
-    id: 'compute-locality',
-    label: 'Rules for where your data is processed',
-    state: 'planned',
-    source: 'docs/decisions/008-positioning-nightframes-passport.md',
   },
 ];
 

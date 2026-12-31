@@ -33,11 +33,12 @@ test.describe('communities honesty', () => {
     await expect(page.locator('main')).not.toContainText('cannot read it');
   });
 
-  test('marks rules about where data is processed as planned where they are described', async ({
+  test('says the level in rules about where data is processed is declared, not proven', async ({
     page,
   }) => {
     await page.goto('/communities/');
     const tiers = page.locator('section', { has: page.locator('#tiers-heading') });
-    await expect(tiers.locator('[data-state="planned"]')).toHaveCount(1);
+    await expect(tiers.locator('[data-state="preview"]')).toHaveCount(1);
+    await expect(tiers).toContainText('nothing proves it yet');
   });
 });
